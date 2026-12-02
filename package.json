@@ -24,13 +24,13 @@
   "devDependencies": {
     "@eslint/markdown": "^9.0.0",
     "@github/prettier-config": "^0.0.6",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-yml": "^3.10.1",
+    "eslint-plugin-yml": "^3.10.0",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.6.2",
     "prettier": "^3.10.1"
   },
   "husky": {
