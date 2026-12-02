@@ -1,3 +1,3 @@
 function cleanup --description 'Recursively delete .DS_Store files'
-    find "$PWD" \( -path "$HOME/Library/CloudStorage" -o -path "$HOME/Library/CloudStorage/*" \) -prune -o -type f -name "*.DS_Store" -ls -delete
+    command find "$PWD" \( -path "$HOME/Library/CloudStorage" -o -path "$HOME/Library/CloudStorage/*" \) -prune -o -name "*.DS_Store" -type f -exec /bin/rm -f {} +
 end
