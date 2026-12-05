@@ -16,10 +16,12 @@
     "npm": ">=10"
   },
   "scripts": {
-    "format": "npx prettier --config-precedence prefer-file --write .",
+    "format": "npx prettier --config-precedence prefer-file --write . && npm run --silent format:local",
+    "format:local": "node script/lintLocal.js --write",
     "prepare": "husky",
     "pretest": "npx eslint-config-prettier eslint.config.js",
-    "test": "eslint ."
+    "test": "eslint . && npm run --silent test:local",
+    "test:local": "node script/lintLocal.js --check"
   },
   "devDependencies": {
     "@eslint/markdown": "^9.0.0",
