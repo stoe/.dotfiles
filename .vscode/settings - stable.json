@@ -40,10 +40,7 @@
   "chat.planAgent.defaultModel": "Auto (copilot)",
   "chat.pluginLocations": {},
   "chat.plugins.enabled": true,
-  "chat.plugins.marketplaces": [
-    "github/copilot-plugins",
-    "stoe/stoe-copilot-plugins"
-  ],
+  "chat.plugins.marketplaces": ["github/copilot-plugins", "stoe/stoe-copilot-plugins"],
   "chat.promptFilesLocations": {
     ".github/prompts": true,
     "~/code/private/.dotfiles/.github/prompts": true
@@ -115,10 +112,7 @@
   "editor.minimap.enabled": false,
   "editor.multiCursorModifier": "ctrlCmd",
   "editor.renderWhitespace": "all",
-  "editor.rulers": [
-    80,
-    120
-  ],
+  "editor.rulers": [80, 120],
   "editor.scrollBeyondLastLine": false,
   "editor.selectionHighlight": false,
   "editor.semanticHighlighting.enabled": true,
@@ -166,10 +160,7 @@
   "git.mergeEditor": false,
   "git.openRepositoryInParentFolders": "never",
   "[git-commit]": {
-    "editor.rulers": [
-      72,
-      50
-    ],
+    "editor.rulers": [72, 50],
     "editor.wordWrap": "off"
   },
   "github.copilot.advanced": {
@@ -297,23 +288,17 @@
   "terminal.integrated.profiles.osx": {
     "fish (login)": {
       "path": "/opt/homebrew/bin/fish",
-      "args": [
-        "-l"
-      ],
+      "args": ["-l"],
       "color": "terminal.ansiCyan"
     },
     "zsh (login)": {
       "path": "zsh",
-      "args": [
-        "-l"
-      ],
+      "args": ["-l"],
       "color": "terminal.ansiGreen"
     },
     "bash (login)": {
       "path": "bash",
-      "args": [
-        "-l"
-      ],
+      "args": ["-l"],
       "icon": "terminal-bash",
       "color": "terminal.ansiBlue"
     },
