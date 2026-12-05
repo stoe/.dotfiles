@@ -3,8 +3,6 @@
   "chat.agent.enabled": true,
   "chat.agent.sandbox.enabled": "off",
   "chat.agentSkillsLocations": {},
-  "chat.agent.thinking.collapsedTools": "off",
-  "chat.agent.thinkingStyle": "collapsedPreview",
   "chat.agentSessionsViewLocation": "view",
   "chat.checkpoints.showFileChanges": true,
   "chat.customAgentInSubagent.enabled": true,
@@ -38,6 +36,8 @@
     "editor.formatOnSave": true
   },
   "chat.planAgent.defaultModel": "Auto (copilot)",
+  "chat.persistentProgress": "off",
+  "chat.persistentProgressVerbosity": "conversation",
   "chat.pluginLocations": {},
   "chat.plugins.enabled": true,
   "chat.plugins.marketplaces": ["github/copilot-plugins", "stoe/stoe-copilot-plugins"],
