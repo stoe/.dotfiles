@@ -2,5 +2,6 @@
 
 [ -n "$CI" ] && exit 0
 
-npx lint-staged --verbose --allow-empty
+npm run --silent format:local || exit "$?"
+npx lint-staged --verbose --allow-empty || exit "$?"
 echo ""

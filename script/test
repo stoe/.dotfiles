@@ -10,37 +10,51 @@ cd (dirname (status current-filename))/..; or exit 1
 
 set -l failed 0
 
-section "PRETTIER" "formatting"
+section PRETTIER formatting
 npx prettier --check .; or set failed 1
+set -l tracked_formattable (git ls-files -z -- '*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.tsx' \
+    '*.json' '*.jsonc' '*.yaml' '*.yml' '*.md' '*.code-snippets' | string split0)
+if test (count $tracked_formattable) -gt 0
+    npx prettier --ignore-path .prettierignore --check $tracked_formattable; or set failed 1
+end
 
-section "FISH" "syntax"
+section FISH syntax
 for file in (find config/fish script -type f -name '*.fish')
     fish -n "$file"; or set failed 1
 end
-for file in script/brew/install script/brew/cleanup
+for file in script/brew/install script/brew/cleanup script/duti script/test script/update
     fish -n "$file"; or set failed 1
 end
 
-section "FISH" "script formatting"
-for file in (find script -type f -name '*.fish')
+section FISH "script formatting"
+for file in (git ls-files -z -- '*.fish' | string split0) \
+    script/brew/install script/brew/cleanup script/duti script/test script/update
     fish_indent --check "$file"; or set failed 1
 end
 
-section "BREW" "Brewfile parsing"
-for brewfile in script/brew/Brewfile script/brew/Brewfile.optional \
-    script/brew/Brewfile.personal script/brew/Brewfile.work script/brew/Brewfile.vsc
+section BREW "Brewfile parsing"
+for brewfile in (git ls-files -z -- 'script/brew/Brewfile*' | string split0)
+    string match -q '*.json' -- "$brewfile"; and continue
     brew bundle list --all --file="$brewfile" >/dev/null; or set failed 1
 end
 
-section "BREW" "ignore behavior"
+section BREW "ignore behavior"
 set -l brew_ignore_output (node --test tests/brew-ignore.test.js 2>&1)
 or begin
     printf '%s\n' $brew_ignore_output >&2
     set failed 1
 end
 
+section LOCAL overrides
+npm run --silent test:local; or set failed 1
+set -l lint_output (node --test tests/lintLocal.test.js tests/lintStaged.test.js 2>&1)
+or begin
+    printf '%s\n' $lint_output >&2
+    set failed 1
+end
+
 if command -sq shellcheck
-    section "SHELLCHECK" "POSIX scripts"
+    section SHELLCHECK "POSIX scripts"
     shellcheck -S warning .husky/pre-commit .husky/pre-push \
         script/bootstrap script/setup; or set failed 1
 end

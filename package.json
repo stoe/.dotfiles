@@ -41,15 +41,5 @@
       "pre-push": "./.husky/pre-push"
     }
   },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,md}": [
-      "npx prettier --config-precedence prefer-file --write",
-      "eslint"
-    ],
-    "*.{yaml,yml}": [
-      "npx prettier --config-precedence prefer-file --write",
-      "eslint"
-    ]
-  },
   "prettier": "@github/prettier-config"
 }
