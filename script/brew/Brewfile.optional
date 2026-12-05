@@ -4,9 +4,6 @@
 
 #/ (optional) formulas ---------------------------------------------------------
 
-# Git and GitLab
-# brew "glab"
-
 #/ (optional) casks ------------------------------------------------------------
 
 # Quick Look plugins
@@ -16,15 +13,8 @@
 # cask "quicklook-json"
 # cask "quicklookase"
 
-# Communication
-# cask "signal"
-
-# Screen capture
-# cask "skitch"
-
-# Media players
-# cask "vlc"
-
 #/ (optional) mas --------------------------------------------------------------
 
-# n/a
+# Identity and access
+# Keep these apps out of brew bundle cleanup if present.
+# cleanup-ignore-app "/Applications/AusweisApp.app" mas "AusweisApp", id: 948660805

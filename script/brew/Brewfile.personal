@@ -13,7 +13,6 @@ cask "little-snitch"
 
 # Email
 cask "proton-mail"
-# cask "proton-mail-bridge"
 
 # Virtualization
 cask "parallels"
@@ -31,7 +30,7 @@ cask "font-playwrite-de-va-guides"
 
 #/ (personal) mas --------------------------------------------------------------
 
-# Identity
+# Identity and access
 mas "AusweisApp", id: 948660805
 
 # Office

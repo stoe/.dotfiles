@@ -24,11 +24,11 @@ brew "tree"
 brew "coreutils"
 brew "duti"
 brew "jq"
+brew "pv"
+brew "yq"
 # keg-only; conf.d/10-paths.fish adds it to PATH so the `rm` -> `trash` wrapper
 # resolves here rather than to an npm-installed trash-cli
 brew "macos-trash"
-brew "pv"
-brew "yq"
 
 # Archives and compression
 brew "gnu-tar"
@@ -77,13 +77,11 @@ brew "goreleaser"
 # Node.js
 brew "fnm"
 brew "node"
-# brew "nvm"
 
 # Python
 brew "pipenv"
 brew "pyenv"
 brew "uv"
-# brew "virtualenv"
 
 # Ruby
 brew "rbenv"
@@ -115,7 +113,6 @@ cask "visual-studio-code@insiders"
 # Developer tools
 cask "apparency"
 cask "cyberduck"
-# cask "docker-desktop"
 cask "homebrew-app"
 cask "insomnia"
 cask "suspicious-package", args: { require_sha: false }
@@ -134,17 +131,8 @@ cask "ubersicht"
 
 # Screen capture and presenting
 cask "cleanshot"
-# cask "elgato-camera-hub"
 cask "elgato-stream-deck"
-# cask "kap"
 cask "muzzle"
-
-# Browsers and Microsoft
-# cask "microsoft-auto-update"
-# cask "microsoft-edge"
-
-# Music
-cask "spotify", args: { require_sha: false }
 
 #/ fonts -----------------------------------------------------------------------
 
@@ -165,7 +153,6 @@ brew "mas"
 mas "1Password for Safari", id: 1569813296
 
 # Productivity
-# mas "Bear", id: 1091189122
 mas "Dato", id: 1470584107
 
 # System utilities
@@ -173,9 +160,6 @@ mas "Speediness", id: 1596706466
 
 # Music
 mas "Denied", id: 909257784
-
-# Media
-# mas "Gifski", id: 1351639930
 
 # Developer tools
 # mas "Xcode", id: 497799835
