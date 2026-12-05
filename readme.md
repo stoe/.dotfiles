@@ -83,6 +83,8 @@ The beauty of dotfiles is making them your own. Local/private overrides live out
 
   Run `script/brew/install` or `script/brew/cleanup` with `-n` (or `--dry-run`) to preview the changes without applying them.
 
+  To leave an app unmanaged, add `# cleanup-ignore-app "/Applications/Example.app" mas "Example", id: 123456789` (or use `cask "example"`) to any Brewfile. The Homebrew scripts skip ignored apps during install and updates and keep them during cleanup, even if the specified app path is absent. Apps that require a missing ignored cask are skipped. When an archive type cannot be verified without a download, apps that might require an ignored cask are skipped too. If an editor is ignored, extension cleanup is skipped for all editors.
+
 > [!IMPORTANT]
 > None of the `$DFH/.gitconfig.*.local`, `$DFH/.config.personal.local.fish` files are tracked by git — they're gitignored symlinks pointing outside the repo. Create the symlinks yourself, e.g.:
 >
@@ -102,6 +104,8 @@ The brew installer is smart enough to detect your machine and install different 
 - `Brewfile.work` for your work machine
 - `Brewfile.personal` for your personal machine
 - Plus shared configs for VS Code and optional packages
+
+The temporary `Brewfile.local` includes every source Brewfile while keeping the other machine's packages inactive.
 
 ## thanks
 

@@ -6,16 +6,39 @@ function brewup --description 'Interactive Homebrew/mas/cask updater (supports -
         return 1
     end
 
+    source "$DFH/script/brew/lib.fish"; or return 1
+    _brew_load_ignored_apps "$DFH/script/brew"; or return 1
+
     section "Homebrew 🍺"
     formatexec "brew --version"
 
     section "Updating Homebrew"
     formatexec "brew update"
+    if set -q _brew_ignored_casks[1]
+        set -fx HOMEBREW_NO_AUTO_UPDATE 1
+        set -fx HOMEBREW_FORCE_API_AUTO_UPDATE 0
+    end
 
     section "Casks"
     printf '%s> brew outdated --cask%s\n' "$PC_CMD" "$PC_RESET"
 
-    set -l _cask_list (brew outdated --cask --greedy-latest --verbose | awk '{print $1}')
+    set -l _cask_list
+    for _cask in (brew outdated --cask --greedy-latest --verbose | awk '{print $1}')
+        if _brew_cask_is_ignored "$_cask"
+            printf 'Skipping ignored cask: %s\n' "$_cask"
+        else
+            set -a _cask_list "$_cask"
+        end
+    end
+
+    if set -q _cask_list[1]
+        _brew_check_cask_dependencies "$DFH/script/brew" --casks $_cask_list; or return 1
+        set -l safe_casks
+        for _cask in $_cask_list
+            contains -- "$_cask" $_brew_blocked_casks; or set -a safe_casks "$_cask"
+        end
+        set _cask_list $safe_casks
+    end
 
     if test -n "$_cask_list"
         printf '%sOutdated casks:%s\n' "$PC_NOTICE" "$PC_RESET"
@@ -42,13 +65,14 @@ function brewup --description 'Interactive Homebrew/mas/cask updater (supports -
     section "Mac App Store"
     printf '%s> mas outdated%s\n' "$PC_CMD" "$PC_RESET"
 
-    # Mac App Store apps to skip during upgrade (id per `mas outdated`)
-    set -l _mas_ignore 1596916655 # Push Security
-
-    set -l _app_list (mas outdated)
-    for _id in $_mas_ignore
-        set -l _pattern "^"$_id"[[:space:]]"
-        set _app_list (printf '%s\n' $_app_list | grep -v "$_pattern")
+    set -l _app_list
+    for _app in (mas outdated)
+        set -l _id (string match -rg '^\s*([0-9]+)' -- "$_app")
+        if contains -- "$_id" $_brew_ignored_mas_ids
+            printf 'Skipping ignored app: %s\n' "$_app"
+        else
+            set -a _app_list "$_app"
+        end
     end
 
     if test -n "$_app_list"

@@ -16,5 +16,5 @@
 #/ (optional) mas --------------------------------------------------------------
 
 # Identity and access
-# Keep these apps out of brew bundle cleanup if present.
+# Skip install, updates, and cleanup for these apps.
 # cleanup-ignore-app "/Applications/AusweisApp.app" mas "AusweisApp", id: 948660805

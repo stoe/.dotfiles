@@ -50,7 +50,15 @@ else
 fi
 
 printf '==> Installing base Homebrew dependencies…\n'
-brew bundle --file="$ROOT_DIR/script/brew/Brewfile"
+# The shared ignore parser requires fish before the bundle runs.
+if ! command -v fish >/dev/null 2>&1; then
+    brew install fish
+fi
+fish --no-config -c '
+    set -l brew_dir "$argv[1]/script/brew"
+    source "$brew_dir/lib.fish"; or exit 1
+    _brew_install_base_bundle "$brew_dir"
+' "$ROOT_DIR"
 
 if command -v npm >/dev/null 2>&1 && [[ -f package.json ]]; then
     printf '==> Installing npm dependencies…\n'

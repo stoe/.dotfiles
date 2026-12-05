@@ -17,6 +17,9 @@ section "FISH" "syntax"
 for file in (find config/fish script -type f -name '*.fish')
     fish -n "$file"; or set failed 1
 end
+for file in script/brew/install script/brew/cleanup
+    fish -n "$file"; or set failed 1
+end
 
 section "FISH" "script formatting"
 for file in (find script -type f -name '*.fish')
@@ -27,6 +30,13 @@ section "BREW" "Brewfile parsing"
 for brewfile in script/brew/Brewfile script/brew/Brewfile.optional \
     script/brew/Brewfile.personal script/brew/Brewfile.work script/brew/Brewfile.vsc
     brew bundle list --all --file="$brewfile" >/dev/null; or set failed 1
+end
+
+section "BREW" "ignore behavior"
+set -l brew_ignore_output (node --test tests/brew-ignore.test.js 2>&1)
+or begin
+    printf '%s\n' $brew_ignore_output >&2
+    set failed 1
 end
 
 if command -sq shellcheck

@@ -34,6 +34,6 @@ cask "lunar"
 # Identity and access
 mas "Okta Extension App", id: 1439967473
 
-# Keep these apps out of brew bundle cleanup if present.
+# Skip install, updates, and cleanup for these apps.
 # cleanup-ignore-app "/Applications/Azure VPN Client.app" mas "Azure VPN Client", id: 1553936137
 # cleanup-ignore-app "/Applications/Push Security.app" mas "Push Security", id: 1596916655

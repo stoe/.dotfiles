@@ -2,8 +2,8 @@
 
 #/ DESCRIPTION:
 #/   Install Homebrew packages from machine-specific Brewfiles.
-#/   Combines Brewfile, Brewfile.optional, and Brewfile.{work|personal}
-#/   into a unified Brewfile.local based on the current machine hostname.
+#/   Combines all source Brewfiles into Brewfile.local, activating packages
+#/   for the current machine.
 #/
 #/ USAGE:
 #/   install [-n | --dry-run]
@@ -26,6 +26,15 @@ function sync_vscode_extensions
     set -l cli_name $argv[1]
     set -l editor_name $argv[2]
     set -l dry_run $argv[3]
+    set -l machine_brewfile $argv[4]
+    set -l editor_cask visual-studio-code
+    test "$cli_name" = code-insiders; and set editor_cask visual-studio-code@insiders
+
+    if _brew_cask_is_ignored "$editor_cask"
+        disabled
+        printf '\033[38;5;244mSkipping %s extension sync (ignored cask: %s)\033[0m\n' "$editor_name" "$editor_cask"
+        return 0
+    end
 
     if not command -sq $cli_name
         disabled
@@ -33,7 +42,7 @@ function sync_vscode_extensions
         return 0
     end
 
-    set -l desired_extensions (sed -nE 's/^[[:space:]]*vscode[[:space:]]+"([^"]+)".*/\1/p' Brewfile.vsc)
+    set -l desired_extensions (_brew_vscode_extensions . "$machine_brewfile")
 
     if test "$dry_run" = true
         set -l installed (string lower -- ($cli_name --list-extensions 2>/dev/null))
@@ -100,33 +109,44 @@ _brew_require_file Brewfile.optional "Brewfile.optional"
 # Get the local computer's hostname
 set -l machine_name (hostname)
 
-# Combine base Brewfiles (as a list of lines; joined into one string only
-# when writing the file, avoiding fish's command-substitution line-splitting
-# from corrupting embedded newlines in an intermediate string).
-set -l brewfile_all (cat Brewfile) '' (cat Brewfile.optional)
-
-# Load machine-specific Brewfile based on hostname
+set -l machine_brewfile
 switch $machine_name
     case "$WORK_MACHINE_NAME"
         section "homebrew" "🍺 💼"
         _brew_require_file Brewfile.work "Brewfile.work"
-        set -a brewfile_all '' (cat Brewfile.work)
+        set machine_brewfile Brewfile.work
     case "$PERSONAL_MACHINE_NAME"
         section "homebrew" "🍺 🏡"
         _brew_require_file Brewfile.personal "Brewfile.personal"
-        set -a brewfile_all '' (cat Brewfile.personal)
+        set machine_brewfile Brewfile.personal
     case '*'
         abort "Unknown machine name: $machine_name"
         exit 1
 end
 
-# Write unified Brewfile
-string join \n -- $brewfile_all > $BREWFILE_LOCAL
+_brew_require_file Brewfile.vsc "Brewfile.vsc"
+_brew_load_ignored_apps .; or exit 1
+_brew_write_local_brewfile . "$machine_brewfile" install > $BREWFILE_LOCAL; or exit 1
+if set -q _brew_ignored_casks[1]
+    brew bundle list --cask --file "$BREWFILE_LOCAL" >/dev/null; or exit 1
+    set -fx HOMEBREW_NO_AUTO_UPDATE 1
+    set -fx HOMEBREW_FORCE_API_AUTO_UPDATE 0
+end
+_brew_check_cask_dependencies . --brewfile "$BREWFILE_LOCAL"; or exit 1
+set -l pending_casks $_brew_pending_casks
+
+# Homebrew matches cask skips against the exact token in the Brewfile.
+set -l mas_skip_values $HOMEBREW_BUNDLE_MAS_SKIP $_brew_ignored_mas_ids
+set -l cask_skip_base $HOMEBREW_BUNDLE_CASK_SKIP (_brew_cask_skip_tokens "$BREWFILE_LOCAL")
+set -l cask_skip_values $cask_skip_base $_brew_blocked_casks
+set -lx HOMEBREW_BUNDLE_MAS_SKIP (string join ' ' -- $mas_skip_values)
+set -lx HOMEBREW_BUNDLE_CASK_SKIP (string join ' ' -- $cask_skip_values)
+set -q mas_skip_values[1]; or set -e HOMEBREW_BUNDLE_MAS_SKIP
+set -q cask_skip_values[1]; or set -e HOMEBREW_BUNDLE_CASK_SKIP
 
 set -l fish_version_before (_brew_fish_version)
 
 # Category headings come from the Brewfile comments (see lib.fish).
-_brew_require_file Brewfile.vsc "Brewfile.vsc"
 _brew_load_categories $BREWFILE_LOCAL Brewfile.vsc
 
 if test "$dry_run" = true
@@ -137,18 +157,41 @@ else
     # Keep Homebrew attached to the terminal for parallel download progress.
     _brew_print_category_overview
     echo ""
+    set -l bundle_status 0
     formatexec "brew bundle --file $BREWFILE_LOCAL"
+    or set bundle_status $status
+    if test $bundle_status -eq 0; and set -q pending_casks[1]
+        if _brew_check_cask_dependencies . --brewfile "$BREWFILE_LOCAL"
+            if _brew_pending_casks_resolved $pending_casks
+                set cask_skip_values $cask_skip_base $_brew_blocked_casks
+                set -lx HOMEBREW_BUNDLE_CASK_SKIP (string join ' ' -- $cask_skip_values)
+                set -q cask_skip_values[1]; or set -e HOMEBREW_BUNDLE_CASK_SKIP
+                formatexec "brew bundle --file $BREWFILE_LOCAL"
+                or set bundle_status $status
+            end
+            if set -q _brew_pending_casks[1]
+                printf 'Unable to inspect casks after tapping: %s\n' (string join ', ' -- $_brew_pending_casks) >&2
+                set bundle_status 1
+            end
+        else
+            set bundle_status 1
+        end
+    end
     _brew_warn_if_fish_changed "$fish_version_before" (_brew_fish_version)
+    if test $bundle_status -ne 0
+        abort "Homebrew bundle failed"
+        exit $bundle_status
+    end
 end
 
 # Sync extension state in both VS Code Stable and Insiders.
 section "vscode" "🧩 insiders"
-if not sync_vscode_extensions code-insiders "VS Code Insiders" $dry_run
+if not sync_vscode_extensions code-insiders "VS Code Insiders" $dry_run "$machine_brewfile"
     disabled
     printf '\033[38;5;244mVS Code Insiders extension sync reported errors; continuing\033[0m\n'
 end
 section "vscode" "🧩 stable"
-if not sync_vscode_extensions code "VS Code Stable" $dry_run
+if not sync_vscode_extensions code "VS Code Stable" $dry_run "$machine_brewfile"
     disabled
     printf '\033[38;5;244mVS Code Stable extension sync reported errors; continuing\033[0m\n'
 end

@@ -20,21 +20,6 @@ cd $script_dir
 
 source lib.fish
 
-function append_cleanup_ignored_apps
-    set -l source_brewfile $argv[1]
-
-    sed -nE 's|^[[:space:]]*#[[:space:]]*cleanup-ignore-app[[:space:]]+"([^"]+)"[[:space:]]+(.+)$|\1\t\2|p' $source_brewfile | while read -l -d \t app_path bundle_entry
-        if test -z "$app_path"; or test -z "$bundle_entry"
-            continue
-        end
-
-        if test -e "$app_path"
-            set -ag brewfile_all '' '# Cleanup-ignored apps' $bundle_entry
-            section "homebrew" "🍺 🙅 Ignoring cleanup for $app_path"
-        end
-    end
-end
-
 # Parse command-line arguments
 argparse 'n/dry-run' -- $argv
 or exit 1
@@ -64,38 +49,24 @@ _brew_require_file Brewfile.optional "Brewfile.optional"
 # Get the local computer's hostname
 set -l machine_name (hostname)
 
-# Combine base Brewfiles (as a list of lines; joined into one string only
-# when writing the file, avoiding fish's command-substitution line-splitting
-# from corrupting embedded newlines in an intermediate string).
-set -g brewfile_all (cat Brewfile) '' (cat Brewfile.optional)
-
-# Load machine-specific Brewfile based on hostname
 set -l machine_brewfile
 switch $machine_name
     case "$WORK_MACHINE_NAME"
         section "homebrew" "🍺 💼"
         _brew_require_file Brewfile.work "Brewfile.work"
         set machine_brewfile Brewfile.work
-        set -ag brewfile_all '' (cat Brewfile.work)
     case "$PERSONAL_MACHINE_NAME"
         section "homebrew" "🍺 🏡"
         _brew_require_file Brewfile.personal "Brewfile.personal"
         set machine_brewfile Brewfile.personal
-        set -ag brewfile_all '' (cat Brewfile.personal)
     case '*'
         abort "Unknown machine name: $machine_name"
         exit 1
 end
 
-# Keep selected apps during cleanup when listed in the active machine Brewfile.
-append_cleanup_ignored_apps $machine_brewfile
-
-# Add VS Code extensions
 _brew_require_file Brewfile.vsc "Brewfile.vsc"
-set -ag brewfile_all '' (cat Brewfile.vsc)
-
-# Write unified Brewfile
-string join \n -- $brewfile_all > $BREWFILE_LOCAL
+_brew_load_ignored_apps .; or exit 1
+_brew_write_local_brewfile . "$machine_brewfile" cleanup > $BREWFILE_LOCAL; or exit 1
 
 # Show what the cleanup keeps, grouped by Brewfile category (see lib.fish).
 section "homebrew" "🍺 📋 Keeping"
@@ -106,6 +77,10 @@ set -l fish_version_before (_brew_fish_version)
 
 # Run brew bundle cleanup (may return 1 in dry-run mode if packages would be removed)
 set -l cmd "brew bundle cleanup --file $BREWFILE_LOCAL"
+if _brew_any_editor_is_ignored
+    printf 'Skipping extension cleanup because an editor is ignored\n'
+    set cmd "$cmd --no-vscode"
+end
 test "$dry_run" = false; and set cmd "$cmd --force"
 echo ""
 formatexec "$cmd"; or true
