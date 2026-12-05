@@ -144,7 +144,8 @@
     "*config": "ssh_config",
     "Brewfile*": "ruby",
     "credentials": "properties",
-    "known_hosts": "ssh_config"
+    "known_hosts": "ssh_config",
+    "*.env*": "dotenv"
   },
   "files.autoSave": "afterDelay",
   "files.defaultLanguage": "markdown",
