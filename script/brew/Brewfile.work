@@ -24,7 +24,7 @@ cask "camo-studio"
 cask "deckset"
 
 # Productivity
-cask "microsoft-365-copilot"
+cask "microsoft-copilot"
 
 # Display and menu bar
 cask "lunar"
