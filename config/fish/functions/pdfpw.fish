@@ -129,13 +129,13 @@ function pdfpw --description 'PDF password protection with Ghostscript + 1Passwo
     printf '%sOutput:   %s%s\n' "$BLUE" "$outputFile" "$NC"
 
     if not gs -dBATCH -dNOPAUSE -sDEVICE=pdfwrite \
-        -dEncryptionR=3 \
-        -dKeyLength=128 \
-        -dPermissions=4 \
-        -sUserPassword="$userPassword" \
-        -sOwnerPassword="$ownerPassword" \
-        -sOutputFile="$outputFile" \
-        "$inputFile" 2>/dev/null
+            -dEncryptionR=3 \
+            -dKeyLength=128 \
+            -dPermissions=4 \
+            -sUserPassword="$userPassword" \
+            -sOwnerPassword="$ownerPassword" \
+            -sOutputFile="$outputFile" \
+            "$inputFile" 2>/dev/null
         abort "Ghostscript encryption failed."
         return 1
     end

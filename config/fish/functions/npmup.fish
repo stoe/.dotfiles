@@ -17,7 +17,7 @@ function npmup --description 'NPM global package updater with confirmation (supp
 
         set -l ask
         if test "$argv[1]" != -y
-            question "Update these packages?" "yn"
+            question "Update these packages?" yn
             read -s -n 1 ask
             printf '%s> %s%s\n' "$PC_ANSWER" "$ask" "$PC_RESET"
         else
@@ -51,5 +51,5 @@ function npmup --description 'NPM global package updater with confirmation (supp
     ok "Node\t"(node --version)
     ok "NPM\tv"(npm --version)
 
-    ok "DONE"
+    ok DONE
 end

@@ -1,5 +1,5 @@
 function dstop --description 'Stop all docker containers with confirmation'
-    question "Do you really want to stop all 🐳  docker containers?" "yn"
+    question "Do you really want to stop all 🐳  docker containers?" yn
     read -s -n 1 ask
     printf '%s> %s%s\n' "$PC_ANSWER" "$ask" "$PC_RESET"
 

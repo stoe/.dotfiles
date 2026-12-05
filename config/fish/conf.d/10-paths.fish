@@ -45,6 +45,6 @@ if command -sq pyenv
     fish_add_path --append (pyenv root 2>/dev/null)/shims
 end
 
-fish_add_path --append "$HOME/.local/bin"    # uv / user-level Python tools
-fish_add_path --append "$HOME/.rbenv/bin"    # rbenv
-fish_add_path --append "$HOME/bin"           # user scripts
+fish_add_path --append "$HOME/.local/bin" # uv / user-level Python tools
+fish_add_path --append "$HOME/.rbenv/bin" # rbenv
+fish_add_path --append "$HOME/bin" # user scripts

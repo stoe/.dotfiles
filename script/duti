@@ -69,7 +69,7 @@ end
 # Build available options message
 set -l available
 if test $has_stable -eq 1; and test $has_insiders -eq 1
-    set available "stable/insiders/both"
+    set available stable/insiders/both
 else if test $has_stable -eq 1
     set available "stable only"
 else if test $has_insiders -eq 1
@@ -79,7 +79,7 @@ end
 # Prompt user for selection when no CLI flag is provided
 set -l choice $cli_choice
 if test -z "$choice"
-    question "Which VSCode variant to set as default?" "s/i/b"
+    question "Which VSCode variant to set as default?" s/i/b
     printf '  Available: \033[38;5;39m%s\033[0m\n' "$available"
     read -s -n 1 choice
     printf '\033[38;5;39m> %s\033[0m\n' "$choice"

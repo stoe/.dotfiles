@@ -81,7 +81,7 @@ function sync_vscode_extensions
 end
 
 # Parse command-line arguments
-argparse 'n/dry-run' -- $argv
+argparse n/dry-run -- $argv
 or exit 1
 
 # Machine hostnames come from 1Password when available. Environment variables
@@ -99,11 +99,11 @@ if set -q _flag_dry_run
     set dry_run true
     section "dry run" "🍺 🙈 No changes will be made"
 else
-    section "homebrew" "🍺 💻 install"
+    section homebrew "🍺 💻 install"
 end
 
 # Verify required Brewfiles exist
-_brew_require_file Brewfile "Brewfile"
+_brew_require_file Brewfile Brewfile
 _brew_require_file Brewfile.optional "Brewfile.optional"
 
 # Get the local computer's hostname
@@ -112,11 +112,11 @@ set -l machine_name (hostname)
 set -l machine_brewfile
 switch $machine_name
     case "$WORK_MACHINE_NAME"
-        section "homebrew" "🍺 💼"
+        section homebrew "🍺 💼"
         _brew_require_file Brewfile.work "Brewfile.work"
         set machine_brewfile Brewfile.work
     case "$PERSONAL_MACHINE_NAME"
-        section "homebrew" "🍺 🏡"
+        section homebrew "🍺 🏡"
         _brew_require_file Brewfile.personal "Brewfile.personal"
         set machine_brewfile Brewfile.personal
     case '*'
@@ -126,7 +126,7 @@ end
 
 _brew_require_file Brewfile.vsc "Brewfile.vsc"
 _brew_load_ignored_apps .; or exit 1
-_brew_write_local_brewfile . "$machine_brewfile" install > $BREWFILE_LOCAL; or exit 1
+_brew_write_local_brewfile . "$machine_brewfile" install >$BREWFILE_LOCAL; or exit 1
 if set -q _brew_ignored_casks[1]
     brew bundle list --cask --file "$BREWFILE_LOCAL" >/dev/null; or exit 1
     set -fx HOMEBREW_NO_AUTO_UPDATE 1
@@ -185,12 +185,12 @@ else
 end
 
 # Sync extension state in both VS Code Stable and Insiders.
-section "vscode" "🧩 insiders"
+section vscode "🧩 insiders"
 if not sync_vscode_extensions code-insiders "VS Code Insiders" $dry_run "$machine_brewfile"
     disabled
     printf '\033[38;5;244mVS Code Insiders extension sync reported errors; continuing\033[0m\n'
 end
-section "vscode" "🧩 stable"
+section vscode "🧩 stable"
 if not sync_vscode_extensions code "VS Code Stable" $dry_run "$machine_brewfile"
     disabled
     printf '\033[38;5;244mVS Code Stable extension sync reported errors; continuing\033[0m\n'

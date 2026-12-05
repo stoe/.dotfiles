@@ -21,7 +21,7 @@ cd $script_dir
 source lib.fish
 
 # Parse command-line arguments
-argparse 'n/dry-run' -- $argv
+argparse n/dry-run -- $argv
 or exit 1
 
 # Machine hostnames come from 1Password when available. Environment variables
@@ -39,11 +39,11 @@ if set -q _flag_dry_run
     set dry_run true
     section "dry run" "🍺 🙈 No changes will be made"
 else
-    section "homebrew" "🍺 💻 cleanup"
+    section homebrew "🍺 💻 cleanup"
 end
 
 # Verify required Brewfiles exist
-_brew_require_file Brewfile "Brewfile"
+_brew_require_file Brewfile Brewfile
 _brew_require_file Brewfile.optional "Brewfile.optional"
 
 # Get the local computer's hostname
@@ -52,11 +52,11 @@ set -l machine_name (hostname)
 set -l machine_brewfile
 switch $machine_name
     case "$WORK_MACHINE_NAME"
-        section "homebrew" "🍺 💼"
+        section homebrew "🍺 💼"
         _brew_require_file Brewfile.work "Brewfile.work"
         set machine_brewfile Brewfile.work
     case "$PERSONAL_MACHINE_NAME"
-        section "homebrew" "🍺 🏡"
+        section homebrew "🍺 🏡"
         _brew_require_file Brewfile.personal "Brewfile.personal"
         set machine_brewfile Brewfile.personal
     case '*'
@@ -66,10 +66,10 @@ end
 
 _brew_require_file Brewfile.vsc "Brewfile.vsc"
 _brew_load_ignored_apps .; or exit 1
-_brew_write_local_brewfile . "$machine_brewfile" cleanup > $BREWFILE_LOCAL; or exit 1
+_brew_write_local_brewfile . "$machine_brewfile" cleanup >$BREWFILE_LOCAL; or exit 1
 
 # Show what the cleanup keeps, grouped by Brewfile category (see lib.fish).
-section "homebrew" "🍺 📋 Keeping"
+section homebrew "🍺 📋 Keeping"
 _brew_load_categories $BREWFILE_LOCAL
 _brew_print_category_overview
 
@@ -87,7 +87,7 @@ formatexec "$cmd"; or true
 
 # Remove existing Brewfile.local if present
 if test -f $BREWFILE_LOCAL
-    section "homebrew" "🍺 🧹 Cleaning existing $BREWFILE_LOCAL"
+    section homebrew "🍺 🧹 Cleaning existing $BREWFILE_LOCAL"
     _brew_clean_local_brewfile $BREWFILE_LOCAL
 end
 

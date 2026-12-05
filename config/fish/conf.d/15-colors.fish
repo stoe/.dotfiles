@@ -14,8 +14,8 @@ set -gx GRAY \e\[0\;90m
 set -gx NC \e\[0m
 
 # ── Semantic roles (map to the colors above) ────────────────────
-set -gx PC_ANSWER "$CYAN"    # echoes the user's typed answer (e.g. `> y`)
-set -gx PC_CMD "$DIM"        # echoes a command about to run (e.g. `> brew outdated`)
+set -gx PC_ANSWER "$CYAN" # echoes the user's typed answer (e.g. `> y`)
+set -gx PC_CMD "$DIM" # echoes a command about to run (e.g. `> brew outdated`)
 set -gx PC_NOTICE "$MAGENTA" # list headings (e.g. `Outdated casks:`)
-set -gx PC_PATH "$YELLOW"    # highlighted file/output paths
-set -gx PC_RESET "$NC"       # reset
+set -gx PC_PATH "$YELLOW" # highlighted file/output paths
+set -gx PC_RESET "$NC" # reset

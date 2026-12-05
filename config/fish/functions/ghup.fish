@@ -27,5 +27,5 @@ function ghup --description 'GitHub CLI extension/Copilot updater'
         end
     end
 
-    ok "DONE"
+    ok DONE
 end

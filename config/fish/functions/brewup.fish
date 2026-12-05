@@ -19,7 +19,7 @@ function brewup --description 'Interactive Homebrew/mas/cask updater (supports -
         set -fx HOMEBREW_FORCE_API_AUTO_UPDATE 0
     end
 
-    section "Casks"
+    section Casks
     printf '%s> brew outdated --cask%s\n' "$PC_CMD" "$PC_RESET"
 
     set -l _cask_list
@@ -46,7 +46,7 @@ function brewup --description 'Interactive Homebrew/mas/cask updater (supports -
 
         set -l ask
         if test "$argv[1]" != -y
-            question "Update these casks?" "yn"
+            question "Update these casks?" yn
             read -s -n 1 ask
             printf '%s> %s%s\n' "$PC_ANSWER" "$ask" "$PC_RESET"
         else
@@ -81,7 +81,7 @@ function brewup --description 'Interactive Homebrew/mas/cask updater (supports -
 
         set -l ask
         if test "$argv[1]" != -y
-            question "Update these apps?" "yn"
+            question "Update these apps?" yn
             read -s -n 1 ask
             printf '%s> %s%s\n' "$PC_ANSWER" "$ask" "$PC_RESET"
         else
@@ -97,7 +97,7 @@ function brewup --description 'Interactive Homebrew/mas/cask updater (supports -
         ok "Nothing to do"
     end
 
-    section "Formulae"
+    section Formulae
     printf '%s> brew outdated --formula%s\n' "$PC_CMD" "$PC_RESET"
 
     set -l _brew_list (brew outdated --formula --verbose | awk '{print $1}')
@@ -108,7 +108,7 @@ function brewup --description 'Interactive Homebrew/mas/cask updater (supports -
 
         set -l ask
         if test "$argv[1]" != -y
-            question "Update these packages?" "yn"
+            question "Update these packages?" yn
             read -s -n 1 ask
             printf '%s> %s%s\n' "$PC_ANSWER" "$ask" "$PC_RESET"
         else

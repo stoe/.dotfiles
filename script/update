@@ -18,7 +18,7 @@ if test (count $argv) -gt 0
     exit 2
 end
 
-section "UPDATE" "dependencies"
+section UPDATE dependencies
 
 if command -sq git
     git submodule update --init --recursive; or abort "submodule update failed"; or exit 1

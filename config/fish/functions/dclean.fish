@@ -1,5 +1,5 @@
 function dclean --description 'Prune stopped docker containers and untagged images with confirmation'
-    question "Do you really want to delete all stopped 🐳  docker containers?" "yn"
+    question "Do you really want to delete all stopped 🐳  docker containers?" yn
     read -s -n 1 ask
     printf '%s> %s%s\n' "$PC_ANSWER" "$ask" "$PC_RESET"
 
@@ -11,7 +11,7 @@ function dclean --description 'Prune stopped docker containers and untagged imag
 
     set -e ask
 
-    question "Do you really want to delete all untagged 🐳  docker images?" "yn"
+    question "Do you really want to delete all untagged 🐳  docker images?" yn
     read -s -n 1 ask
     printf '%s> %s%s\n' "$PC_ANSWER" "$ask" "$PC_RESET"
 
