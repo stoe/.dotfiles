@@ -59,7 +59,7 @@ fi
 
 if command -v git >/dev/null 2>&1 && [[ -f .gitmodules ]]; then
     printf '==> Initializing submodules…\n'
-    if ! git -c url."https://github.com/".insteadOf="git@github.com:" \
+    if ! git -c "url.https://github.com/.insteadOf=git@github.com:" \
         submodule update --init --recursive; then
         printf 'Warning: submodules were skipped; configure GitHub authentication and rerun.\n' >&2
     fi

@@ -5,17 +5,17 @@ git_protocol: ssh
 editor: code-insiders --wait
 # Aliases allow you to create nicknames for gh commands
 aliases:
-    # repo
-    browse: repo view --web
-    clone: repo clone
-    # issues
-    comment: issue comment -e
-    notes: issue list -l "meeting-notes ☑"
-    # prs
-    co: pr checkout
-    pr browse: pr view --web
-    pr: pull request
-    # actions
-    run-cleanup: "!gh run list --limit 100 --json databaseId --jq '.[].databaseId' | xargs -n1 -I % gh run delete %"
-    admins: '!gh api graphql -F owner=''{owner}'' -F repo=''{repo}'' --paginate -f query=''query ($owner: String!, $repo: String!, $endCursor: String = null) { repository(owner: $owner, name: $repo) { collaborators(affiliation: ALL, first: 10, after: $endCursor) { pageInfo { hasNextPage, endCursor } edges { permission, node { login } } } } }'' | jq -c ''.[].repository | .[].edges[] | select(.permission == "ADMIN") | {login: .node.login}'''
-    labels: label list --json "description,name"
+  # repo
+  browse: repo view --web
+  clone: repo clone
+  # issues
+  comment: issue comment -e
+  notes: issue list -l "meeting-notes ☑"
+  # prs
+  co: pr checkout
+  pr browse: pr view --web
+  pr: pull request
+  # actions
+  run-cleanup: "!gh run list --limit 100 --json databaseId --jq '.[].databaseId' | xargs -n1 -I % gh run delete %"
+  admins: '!gh api graphql -F owner=''{owner}'' -F repo=''{repo}'' --paginate -f query=''query ($owner: String!, $repo: String!, $endCursor: String = null) { repository(owner: $owner, name: $repo) { collaborators(affiliation: ALL, first: 10, after: $endCursor) { pageInfo { hasNextPage, endCursor } edges { permission, node { login } } } } }'' | jq -c ''.[].repository | .[].edges[] | select(.permission == "ADMIN") | {login: .node.login}'''
+  labels: label list --json "description,name"

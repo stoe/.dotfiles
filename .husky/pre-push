@@ -2,7 +2,7 @@
 
 [ -n "$CI" ] && exit 0
 
-if [[ $(git status --porcelain -s) != "" ]]; then
+if [ -n "$(git status --porcelain -s)" ]; then
   echo "\n😵 Uncommitted changes found 😵"
   echo "Please \`git add\` and \`git commit\` or \`git stash -u\` them before pushing!\n"
 
