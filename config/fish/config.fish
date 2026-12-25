@@ -4,3 +4,5 @@ if status is-interactive
         gh completion -s fish | source
     end
 end
+
+alias unset 'set --erase'
