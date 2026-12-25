@@ -9,13 +9,7 @@
   path = ~/code/private/.dotfiles/.gitconfig.local
 
 [includeIf "gitdir/i:~/code/work/"]
-  path = ~/code/private/.dotfiles/.gitconfig.github.local
-
-[includeIf "gitdir/i:~/code/ghedr/"]
-  path = ~/code/private/.dotfiles/.gitconfig.ghedr.local
-
-[includeIf "gitdir/i:~/code/microsoft/"]
-  path = ~/code/private/.dotfiles/.gitconfig.msft.local
+  path = ~/code/private/.dotfiles/.gitconfig.work.local
 
 [init]
   defaultBranch = main
