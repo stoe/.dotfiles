@@ -14,7 +14,3 @@
 # cask "quicklookase"
 
 #/ (optional) mas --------------------------------------------------------------
-
-# Identity and access
-# Skip install, updates, and cleanup for these apps.
-# cleanup-ignore-app "/Applications/AusweisApp.app" mas "AusweisApp", id: 948660805

@@ -31,7 +31,7 @@ cask "font-playwrite-de-va-guides"
 #/ (personal) mas --------------------------------------------------------------
 
 # Identity and access
-mas "AusweisApp", id: 948660805
+mas "AusweisApp Bund", id: 948660805
 
 # Office
 # mas "Keynote", id: 409183694
