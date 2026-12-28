@@ -3,18 +3,12 @@
   "chat.agent.enabled": true,
   "chat.agent.sandbox.enabled": "off",
   "chat.agentSkillsLocations": {},
-  "chat.agentSessionsViewLocation": "view",
   "chat.checkpoints.showFileChanges": true,
-  "chat.customAgentInSubagent.enabled": true,
-  "chat.defaultModel": "auto",
   "chat.defaultToCopilotHarness": true,
   "chat.editing.confirmEditRequestRemoval": false,
   "chat.editor.fontFamily": "'FiraCode Nerd Font Mono', monospace",
   "chat.editor.fontSize": 12,
-  "chat.edits2.enabled": true,
-  "chat.emptyState.history.enabled": true,
   "chat.experimental.useSkillAdherencePrompt": true,
-  "chat.experimental.symbolTools.cacheStable": true,
   "chat.exploreAgent.defaultModel": "Auto (copilot)",
   "chat.fontSize": 14,
   "[instructions]": {
@@ -29,7 +23,6 @@
     "cursor-global": false,
     "cursor-workspace": false
   },
-  "chat.mcp.gallery.enabled": true,
   "[chatagent]": {
     "diffEditor.ignoreTrimWhitespace": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -38,14 +31,7 @@
   "chat.planAgent.defaultModel": "Auto (copilot)",
   "chat.persistentProgress": "off",
   "chat.persistentProgressVerbosity": "conversation",
-  "chat.pluginLocations": {},
   "chat.plugins.enabled": true,
-  "chat.plugins.marketplaces": ["github/copilot-plugins", "stoe/stoe-copilot-plugins"],
-  "chat.promptFilesLocations": {
-    ".github/prompts": true,
-    "~/code/private/.dotfiles/.github/prompts": true
-  },
-  "chat.promptFilesRecommendations": {},
   "[prompt]": {
     "diffEditor.ignoreTrimWhitespace": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -164,16 +150,9 @@
     "editor.rulers": [72, 50],
     "editor.wordWrap": "off"
   },
-  "github.copilot.advanced": {
-    "authProvider": "github"
-  },
   "github.copilot.chat.additionalReadAccessPaths": [],
-  "github.copilot.chat.agent.thinkingTool": true,
-  "github.copilot.chat.agentCustomizationSkill.enabled": true,
   "github.copilot.chat.agentDebugLog.fileLogging.enabled": true,
-  "github.copilot.chat.cli.customAgents.enabled": true,
   "github.copilot.chat.codesearch.enabled": true,
-  "github.copilot.chat.customAgents.showOrganizationAndEnterpriseAgents": true,
   "github.copilot.chat.githubMcpServer.enabled": true,
   "github.copilot.chat.localeOverride": "en",
   "github.copilot.chat.scopeSelection": true,
@@ -202,7 +181,6 @@
     "editor.defaultFormatter": "vscode.html-language-features"
   },
   "inlineChat.defaultModel": "Auto (copilot)",
-  "inlineChat.enableV2": true,
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true
@@ -211,7 +189,6 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": false
   },
-  "js/ts.format.enable": false,
   "js/ts.preferences.quoteStyle": "single",
   "js/ts.referencesCodeLens.enabled": false,
   "js/ts.suggest.includeAutomaticOptionalChainCompletions": false,
@@ -238,7 +215,6 @@
   "notebook.lineNumbers": "on",
   "npm.fetchOnlinePackageInfo": false,
   "npm.packageManager": "npm",
-  "powershell.integratedConsole.suppressTerminalStoppedNotification": true,
   "prettier.arrowParens": "always",
   "prettier.proseWrap": "preserve",
   "prettier.quoteProps": "preserve",
@@ -281,9 +257,7 @@
   "terminal.integrated.defaultProfile.linux": "zsh (login)",
   "terminal.integrated.defaultProfile.osx": "fish (login)",
   "terminal.integrated.defaultProfile.windows": "pwsh",
-  "terminal.integrated.experimentalInlineChat": true,
   "terminal.integrated.fontFamily": "'Monaspace Neon', 'FiraCode Nerd Font Mono', Menlo, monospace",
-  "terminal.integrated.fontLigatures": true,
   "terminal.integrated.fontSize": 16,
   "terminal.integrated.initialHint": false,
   "terminal.integrated.profiles.osx": {
