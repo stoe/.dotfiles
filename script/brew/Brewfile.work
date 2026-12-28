@@ -1,6 +1,6 @@
 #/ (work) taps -----------------------------------------------------------------
 
-tap "timrogers/tap", trusted: true
+# n/a
 
 #/ (work) formulas -------------------------------------------------------------
 
@@ -10,9 +10,6 @@ brew "shellcheck"
 
 # Cloud and platform CLIs
 brew "sf"
-
-# Expenses and benefits
-brew "formanator"
 
 #/ (work) casks ----------------------------------------------------------------
 
