@@ -102,6 +102,7 @@ cask "yubico-authenticator"
 
 # AI assistants
 cask "copilot-cli@prerelease"
+cask "entireio/tap/entire", trusted: true
 cask "github-copilot-app"
 
 # Editors and Git clients
