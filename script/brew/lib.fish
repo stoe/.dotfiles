@@ -3,29 +3,8 @@
 #/ DESCRIPTION:
 #/   Shared helpers sourced by script/brew/install and script/brew/cleanup.
 
-# Resolves WORK_MACHINE_NAME / PERSONAL_MACHINE_NAME from 1Password, falling
-# back to already-exported environment variables, and exports both globally
-# for the sourcing script.
-function _brew_resolve_machine_names
-    set -l work_name "$WORK_MACHINE_NAME"
-    set -l personal_name "$PERSONAL_MACHINE_NAME"
-
-    if command -sq op
-        set -l op_status (op whoami 2>&1)
-        if test $status -ne 0; or string match -qi '*account is not signed in*' -- $op_status
-            section 1password "🔐 Not signed in; running 'op signin' to read machine names"
-            op signin
-        end
-
-        if op whoami >/dev/null 2>&1
-            set work_name (op read 'op://Private/brewfiles/WORK_MACHINE/name')
-            set personal_name (op read 'op://Private/brewfiles/PERSONAL_MACHINE/name')
-        end
-    end
-
-    set -g WORK_MACHINE_NAME $work_name
-    set -g PERSONAL_MACHINE_NAME $personal_name
-end
+# Machine detection is shared with the shell config and script/setup.
+source (path resolve (status dirname)/../../config/fish/functions/machine_context.fish); or exit 1
 
 # Aborts with a message if the given file doesn't exist.
 function _brew_require_file

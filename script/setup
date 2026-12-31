@@ -122,17 +122,18 @@ done
 
 printf '==> Linking default Git identity…\n'
 default_identity=""
-work_machine="${WORK_MACHINE_NAME:-}"
-personal_machine="${PERSONAL_MACHINE_NAME:-}"
+machine_context=""
 
-if command -v op >/dev/null 2>&1 && op whoami >/dev/null 2>&1; then
-    work_machine="$(op read 'op://Private/brewfiles/WORK_MACHINE/name' 2>/dev/null || true)"
-    personal_machine="$(op read 'op://Private/brewfiles/PERSONAL_MACHINE/name' 2>/dev/null || true)"
+# Full fish config (not --no-config) so cached universal machine names load
+if command -v fish >/dev/null 2>&1; then
+    # shellcheck disable=SC2016 # $argv is expanded by fish
+    machine_context="$(fish -c 'source $argv[1]; and machine_context --refresh' \
+        "$ROOT_DIR/config/fish/functions/machine_context.fish" 2>/dev/null)" || true
 fi
 
-case "$(hostname)" in
-    "${work_machine:-__unset_work__}") default_identity=.gitconfig.github.local ;;
-    "${personal_machine:-__unset_personal__}") default_identity=.gitconfig.personal.local ;;
+case "$machine_context" in
+    work) default_identity=.gitconfig.github.local ;;
+    personal) default_identity=.gitconfig.personal.local ;;
 esac
 
 if [[ -n "$default_identity" ]]; then

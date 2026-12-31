@@ -24,9 +24,6 @@ source lib.fish
 argparse n/dry-run -- $argv
 or exit 1
 
-# Machine hostnames come from 1Password when available. Environment variables
-# can provide them after bootstrap, without requiring desktop integration.
-_brew_resolve_machine_names
 set -l BREWFILE_LOCAL Brewfile.local
 
 # Cleanup on exit (or interrupt) to remove temporary Brewfile.local.
@@ -46,21 +43,20 @@ end
 _brew_require_file Brewfile Brewfile
 _brew_require_file Brewfile.optional "Brewfile.optional"
 
-# Get the local computer's hostname
-set -l machine_name (hostname)
-
+# Machine names come from 1Password when available, falling back to the
+# cached or exported WORK_MACHINE_NAME / PERSONAL_MACHINE_NAME
 set -l machine_brewfile
-switch $machine_name
-    case "$WORK_MACHINE_NAME"
+switch "$(machine_context --refresh --signin)"
+    case work
         section homebrew "🍺 💼"
         _brew_require_file Brewfile.work "Brewfile.work"
         set machine_brewfile Brewfile.work
-    case "$PERSONAL_MACHINE_NAME"
+    case personal
         section homebrew "🍺 🏡"
         _brew_require_file Brewfile.personal "Brewfile.personal"
         set machine_brewfile Brewfile.personal
     case '*'
-        abort "Unknown machine name: $machine_name"
+        abort "Unknown machine name: "(hostname)
         exit 1
 end
 

@@ -111,6 +111,8 @@ The brew installer is smart enough to detect your machine and install different 
 
 The temporary `Brewfile.local` includes every source Brewfile while keeping the other machine's packages inactive.
 
+Run `machine_context` to see whether this Mac counts as `work` or `personal`. The brew scripts, `script/setup`, and `.config.personal.local.fish` all use it, so it's the one place to change machine detection.
+
 ## thanks
 
 - http://dotfiles.github.io/

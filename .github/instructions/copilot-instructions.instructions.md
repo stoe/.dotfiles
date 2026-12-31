@@ -126,14 +126,14 @@ This is a **modular dotfiles system** with three key architectural components:
 
 ### Machine Detection & Setup
 
-The `script/brew/install` script auto-detects machine context through 1Password
-CLI, with `WORK_MACHINE_NAME` and `PERSONAL_MACHINE_NAME` environment variables
-available as a fallback:
+`config/fish/functions/machine_context.fish` is the single machine detector. It prints `work` or `personal` (status 1 when unknown or ambiguous) by matching the full or short hostname, case-insensitively, against `WORK_MACHINE_NAME` and `PERSONAL_MACHINE_NAME`. Missing names are read from 1Password (only when already signed in) and cached as universal variables:
 
 ```fish
-set -l WORK_MACHINE_NAME (op read 'op://Private/brewfiles/WORK_MACHINE/name')
-set -l PERSONAL_MACHINE_NAME (op read 'op://Private/brewfiles/PERSONAL_MACHINE/name')
+op read 'op://Private/brewfiles/WORK_MACHINE/name'
+op read 'op://Private/brewfiles/PERSONAL_MACHINE/name'
 ```
+
+`script/brew/install` and `cleanup` call `machine_context --refresh --signin` (always re-read, prompting `op signin` if needed); `script/setup` calls it through `fish -c` (not `--no-config`, which hides universal variables) to pick the default Git identity; the private `.config.personal.local.fish` gates work-only settings with `test "$(machine_context)" = work`.
 
 Creates unified Brewfile from: `Brewfile` + `Brewfile.optional` + `Brewfile.{work|personal}` + `Brewfile.vsc`. The STRTA entry points in `script/` orchestrate bootstrap, setup, update, and validation.
 

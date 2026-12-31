@@ -110,6 +110,12 @@ function fixture(t, host = 'work-machine') {
   for (const name of ['install', 'cleanup', 'lib.fish', 'check-casks.rb']) {
     copyFileSync(join(root, 'script', 'brew', name), join(brewDir, name))
   }
+  const functionsDir = join(dir, 'config', 'fish', 'functions')
+  mkdirSync(functionsDir, {recursive: true})
+  copyFileSync(
+    join(root, 'config', 'fish', 'functions', 'machine_context.fish'),
+    join(functionsDir, 'machine_context.fish'),
+  )
   for (const [name, content] of Object.entries(brewfiles)) {
     writeFileSync(join(brewDir, name), content)
   }

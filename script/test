@@ -39,7 +39,7 @@ for brewfile in (git ls-files -z -- 'script/brew/Brewfile*' | string split0)
 end
 
 section SHELL "helper behavior"
-set -l shell_test_output (node --test tests/brew-ignore.test.js tests/npmup.test.js 2>&1)
+set -l shell_test_output (node --test tests/brew-ignore.test.js tests/machine-context.test.js tests/npmup.test.js 2>&1)
 or begin
     printf '%s\n' $shell_test_output >&2
     set failed 1
