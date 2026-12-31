@@ -99,6 +99,8 @@ The beauty of dotfiles is making them your own. Local/private overrides live out
 
 Run `npm run format:local` to validate and format ignored Git, Fish, and Brewfile overrides without replacing their symlinks. `npm run test:local` checks them without writing; the pre-commit hook formats them automatically.
 
+To route npm through another registry on one machine, define an `npm` function in `.config.personal.local.fish`. `npmup` uses that function for every npm call and skips `npm doctor`'s registry connection and default-registry checks.
+
 ## machine-specific configs
 
 The brew installer is smart enough to detect your machine and install different packages:

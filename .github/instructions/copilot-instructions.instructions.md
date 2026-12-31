@@ -262,7 +262,7 @@ Key utilities organized as one autoloaded function per file under `config/fish/f
 #### Update Functions
 
 - `brewup()` - Interactive Homebrew/mas/cask updater (supports `-y` flag)
-- `npmup()` - NPM global package updater with confirmation
+- `npmup()` - NPM global package updater with confirmation; uses a local `npm` function override when defined and then skips npm doctor registry checks
 - `ghup()` - GitHub CLI extension upgrade automation
 
 #### Navigation

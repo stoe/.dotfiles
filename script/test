@@ -38,10 +38,10 @@ for brewfile in (git ls-files -z -- 'script/brew/Brewfile*' | string split0)
     brew bundle list --all --file="$brewfile" >/dev/null; or set failed 1
 end
 
-section BREW "ignore behavior"
-set -l brew_ignore_output (node --test tests/brew-ignore.test.js 2>&1)
+section SHELL "helper behavior"
+set -l shell_test_output (node --test tests/brew-ignore.test.js tests/npmup.test.js 2>&1)
 or begin
-    printf '%s\n' $brew_ignore_output >&2
+    printf '%s\n' $shell_test_output >&2
     set failed 1
 end
 

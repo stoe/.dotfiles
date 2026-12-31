@@ -267,7 +267,7 @@ source "$argv[1]"
       env: {...process.env, MOCK_NODE_FAIL: fail},
     })
     assert.equal(result.status, expectedStatus, `${result.stdout}\n${result.stderr}`)
-    assert.match(result.stdout, /\[ BREW \] ignore behavior/)
+    assert.match(result.stdout, /\[ SHELL \] helper behavior/)
     if (fail === '0') {
       assert.doesNotMatch(result.stdout + result.stderr, /NODE_STDOUT|NODE_STDERR/)
     } else {

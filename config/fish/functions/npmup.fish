@@ -6,14 +6,22 @@ function npmup --description 'NPM global package updater with confirmation (supp
         return 1
     end
 
+    # A locally defined npm wrapper manages its own registry, so skip the
+    # checks that assume the default one
+    set -l doctor_checks ping registry environment cache
+    if functions -q npm
+        set doctor_checks environment cache
+    end
+
     section "Updating NPM global packages"
     printf '%s> npm outdated --global%s\n' "$PC_CMD" "$PC_RESET"
 
-    set -l packages (npm outdated --global --depth=0 | grep global | wc -l | awk '{print $1}')
+    set -l outdated (npm outdated --global --depth=0)
+    set -l outdated_status $status
 
-    if test "$packages" != 0
-        printf '%sOutdated packages:%s %s\n' "$PC_NOTICE" "$PC_RESET" "$packages"
-        npm outdated --global --depth=0
+    if test "$outdated_status" -eq 1; and set -q outdated[2]; and string match -q 'Package *Current*Wanted*Latest*' -- "$outdated[1]"
+        printf '%sOutdated packages:%s %s\n' "$PC_NOTICE" "$PC_RESET" (math (count $outdated) - 1)
+        printf '%s\n' $outdated
 
         set -l ask
         if test "$argv[1]" != -y
@@ -25,12 +33,17 @@ function npmup --description 'NPM global package updater with confirmation (supp
         end
 
         if test "$ask" = y
-            formatexec "npm update --global --omit=dev --omit=optional --omit=peer --depth=0 --install-strategy=shallow"
+            set -l update_args update --global --omit=dev --omit=optional --omit=peer --depth=0 --install-strategy=shallow
+            printf '%s> %s%s\n' "$PC_CMD" (string join ' ' -- npm $update_args) "$PC_RESET"
+            npm $update_args; or return $status
         else
             ok "OK, not doing anything"
         end
-    else
+    else if test "$outdated_status" -eq 0
         ok "Everything is up to date"
+    else
+        abort "Could not check for outdated global npm packages"
+        return "$outdated_status"
     end
 
     if command -sq fnm
@@ -46,10 +59,11 @@ function npmup --description 'NPM global package updater with confirmation (supp
         end
     end
 
-    formatexec "npm doctor ping registry environment cache"
+    printf '%s> %s%s\n' "$PC_CMD" (string join ' ' -- npm doctor $doctor_checks) "$PC_RESET"
+    npm doctor $doctor_checks; or return $status
 
     ok "Node\t"(node --version)
-    ok "NPM\tv"(npm --version)
+    ok "NPM\tv"(command npm --version)
 
     ok DONE
 end
